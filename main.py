@@ -1,4 +1,4 @@
-import pygame
+import pygame # type: ignore
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import *
@@ -19,6 +19,7 @@ def main() -> None:
 
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
 
         # limit the framerate to 60 FPS
