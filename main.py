@@ -1,6 +1,7 @@
+import sys
 import pygame # type: ignore
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_state, log_event
 from player import *
 from asteroid import *
 from asteroidfield import *
@@ -31,6 +32,13 @@ def main() -> None:
         for thing in drawable:
             thing.draw(screen)
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+        
         pygame.display.flip()
 
         # limit the framerate to 60 FPS
